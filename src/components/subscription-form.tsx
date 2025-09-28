@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Controller } from 'react-hook-form';
 
 const subscriptionSchema = z.object({
   fullName: z.string().min(1, 'Full name is required'),
@@ -41,7 +42,7 @@ export function SubscriptionForm() {
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   
-  const { register, setValue, trigger, formState: { errors }, reset } = useForm<SubscriptionFormValues>({
+  const { control, register, formState: { errors }, reset } = useForm<SubscriptionFormValues>({
     resolver: zodResolver(subscriptionSchema),
     defaultValues: {
       fullName: '',
@@ -52,13 +53,13 @@ export function SubscriptionForm() {
 
   useEffect(() => {
     if (state.message) {
-      if (Object.keys(state.errors).length > 0) {
+      if (Object.keys(state.errors).length > 0 && state.message !== 'Validation failed.') {
         toast({
           title: 'Error',
           description: state.message,
           variant: 'destructive',
         });
-      } else {
+      } else if (Object.keys(state.errors).length === 0) {
         toast({
           title: 'Success!',
           description: state.message,
@@ -99,24 +100,25 @@ export function SubscriptionForm() {
       </div>
       <div>
         <Label htmlFor="plan">Where did you hear from us?</Label>
-        <Select 
-            name="plan" 
-            onValueChange={(value) => {
-                setValue('plan', value);
-                trigger('plan');
-            }}
-        >
-          <SelectTrigger id="plan" aria-invalid={errors.plan ? "true" : "false"}>
-            <SelectValue placeholder="Please choose one option" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="friends">Friends and family</SelectItem>
-            <SelectItem value="youtube">YouTube video</SelectItem>
-            <SelectItem value="podcast">Podcast</SelectItem>
-            <SelectItem value="ad">Facebook ad</SelectItem>
-            <SelectItem value="others">Others</SelectItem>
-          </SelectContent>
-        </Select>
+        <Controller
+            name="plan"
+            control={control}
+            render={({ field }) => (
+                <Select name={field.name} onValueChange={field.onChange} value={field.value}>
+                    <SelectTrigger id="plan" aria-invalid={errors.plan ? "true" : "false"}>
+                        <SelectValue placeholder="Please choose one option" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="friends">Friends and family</SelectItem>
+                        <SelectItem value="youtube">YouTube video</SelectItem>
+                        <SelectItem value="podcast">Podcast</SelectItem>
+                        <SelectItem value="ad">Facebook ad</SelectItem>
+                        <SelectItem value="others">Others</SelectItem>
+                    </SelectContent>
+                </Select>
+            )}
+        />
+
         {errors.plan && <p className="text-destructive text-sm mt-1">{errors.plan.message}</p>}
         {state?.errors?.plan && <p className="text-destructive text-sm mt-1">{state.errors.plan}</p>}
       </div>

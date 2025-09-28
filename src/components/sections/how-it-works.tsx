@@ -1,3 +1,4 @@
+import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/data';
 
@@ -36,8 +37,8 @@ export function HowItWorks() {
           const isEven = (index + 1) % 2 === 0;
 
           return (
-            <>
-              <div key={item.step} className={isEven ? 'md:order-last' : ''}>
+            <React.Fragment key={item.step}>
+              <div className={isEven ? 'md:order-last' : ''}>
                 <p className="text-7xl lg:text-8xl font-bold text-gray-300 mb-3">{item.step}</p>
                 <h3 className="heading-tertiary">{item.title}</h3>
                 <p className="text-lg leading-relaxed">{item.description}</p>
@@ -54,7 +55,7 @@ export function HowItWorks() {
                   />
                 )}
               </div>
-            </>
+            </React.Fragment>
           );
         })}
       </div>
