@@ -1,7 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useRef } from 'react';
+import { useActionState, useFormStatus } from 'react-dom';
+import { useRef } from 'react';
 
 import { getAiSuggestion } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,7 +22,7 @@ function SubmitButton() {
 
 export function AiSuggestion() {
     const initialState = { suggestions: null, errors: {} };
-    const [state, formAction] = useFormState(getAiSuggestion, initialState);
+    const [state, formAction] = useActionState(getAiSuggestion, initialState);
     const formRef = useRef<HTMLFormElement>(null);
 
     return (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -38,7 +38,7 @@ function SubmitButton() {
 }
 
 export function SubscriptionForm() {
-  const [state, formAction] = useFormState(submitSubscription, { message: '', errors: {} });
+  const [state, formAction] = useActionState(submitSubscription, { message: '', errors: {} });
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   
