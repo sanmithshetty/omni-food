@@ -1,7 +1,7 @@
 'use client';
 
-import { useActionState, useFormStatus } from 'react-dom';
-import { useRef } from 'react';
+import { useActionState, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
 
 import { getAiSuggestion } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
